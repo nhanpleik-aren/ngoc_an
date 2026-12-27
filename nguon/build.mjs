@@ -1,6 +1,6 @@
 // npm run build: dựng vào dist/ rồi chép ra gốc kho, nơi GitHub Pages phục vụ
 import fs from 'fs'; import { buildSync } from 'esbuild';
-import { SP, BAI, FAQ, HERO, DIP, DAINFO, MENHTXT, TAMY } from './data.mjs'; import { HIEU, MENH, DA, tra, soHat } from './src/menh.js'; import { tet } from './src/amlich.mjs';
+import { SP, BAI, FAQ, HERO, DIP, DAINFO, MENHTXT, TAMY } from './data.mjs'; import { HIEU, MENH, DA, tra, soHat } from './src/menh.js'; import { tet } from './src/amlich.mjs'; import { dongNuoc } from './src/nuoc.mjs';
 const C = JSON.parse(fs.readFileSync('site.config.json', 'utf8')), PV = !!process.env.PREVIEW, OUT = PV ? 'preview' : 'dist', N = C.name;
 if (C.domain) C.url = `https://${C.domain}/`;
 fs.rmSync(OUT, { recursive: true, force: true }); fs.cpSync('static', OUT, { recursive: true });
@@ -21,19 +21,6 @@ const chuHieu = (m = '#fdf6ec', x = '') => `<svg class="chu-hieu" role="img" ari
 const mark = dauHieu() + chuHieu();
 const logoDung = `<svg class="logo-lon" role="img" aria-label="Logo ${N}" viewBox="0 0 870 570"><g transform="translate(237 0)"><path fill="#235f50" fill-rule="evenodd" d="${LG.xanh}"/><path fill="#b99552" d="${LG.vang}"/></g><g transform="translate(0 398)"><path fill="#1b5241" fill-rule="evenodd" d="${LG.chu}"/></g></svg>`;
 const NAV = [['vong-tay-phong-thuy/', 'Vòng tay'], ['vat-pham-phong-thuy/', 'Mặt dây, vật phẩm'], ['theo-menh/', 'Theo mệnh'], ['qua-tang/', 'Quà tặng'], ['xau-vong/', 'Tự xâu vòng'], ['don-ngoc/', 'Đón ngọc'], ['cam-nang/', 'Cẩm nang']];
-// Nước chảy quanh viên ngọc: đường dòng quanh một hình tròn, tính theo dòng thế
-function dongNuoc({ w, h, x, y, r, n, cls = '', img = '', fit = 'xMaxYMid' }) {
-  const Y = (dx, c) => { let a = 0, b = c + r; for (let i = 0; i < 26; i++) { const m = (a + b) / 2, d = dx * dx + m * m; (d <= r * r || m * (1 - r * r / d) < c) ? a = m : b = m; } return b; };
-  const R = r * 1.16, gap = h / n, net = []; r = R;
-  for (let i = 0; i < n; i++) for (const s of [-1, 1]) {
-    const c = (i + .5) * gap; if (s < 0 ? y - c < -r : y + c > h + r) continue;
-    const X = []; for (let k = 0; k <= 32; k++) X.push(-20 + (w + 40) * k / 32); for (const k of [-1.2, -.8, -.4, 0, .4, .8, 1.2]) X.push(x + k * r); X.sort((a, b) => a - b);
-    const P = X.map(px => [px, y + s * Y(px - x, c)]); let d = `M${P[0].map(Math.round)}`;
-    for (let k = 0; k < P.length - 1; k++) { const p = P[Math.max(0, k - 1)], q = P[k], t = P[k + 1], u = P[Math.min(P.length - 1, k + 2)], g = (t[0] - q[0]) / 3, m1 = (t[1] - p[1]) / (t[0] - p[0]), m2 = (u[1] - q[1]) / (u[0] - q[0]); d += `C${[q[0] + g, q[1] + g * m1, t[0] - g, t[1] - g * m2, t[0], t[1]].map(v => +v.toFixed(1))}`; }
-    net.push(`<path d="${d}"${i % 3 === 1 ? ' class="troi" pathLength="100"' : ''}/>`);
-  }
-  const b = R / 1.16; return `<svg class="nuoc ${cls}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="${fit} slice" aria-hidden="true" focusable="false"><g>${net.join('')}</g>${img ? `<image href="${img}" x="${x - b * 1.06}" y="${y - b * 1.06}" width="${b * 2.12}" height="${b * 2.12}"/>` : ''}</svg>`;
-}
 // Thẻ giấy khổ A6 đứng: mặt trước nền xanh, mặt sau nền kem
 const NUOCTHE = dongNuoc({ w: 420, h: 592, x: 210, y: 170, r: 74, n: 22, fit: 'xMidYMid' });
 const matTruoc = giua => `<div class="tg truoc-the">${NUOCTHE}<div class="tg-dau">${dauHieu()}${chuHieu()}<p class="tg-sl">${C.slogan}</p></div><div class="tg-giua">${giua}</div></div>`;
