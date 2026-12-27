@@ -53,6 +53,29 @@ const ct = $('.ct .san'); if (ct) ranh(() => dung3d(ct, JSON.parse(ct.dataset.r)
 // Lọc sản phẩm
 const loc = $('.loc'); if (loc) loc.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; $$('.chip', loc).forEach(c => c.setAttribute('aria-pressed', c === b)); const v = b.dataset.v; let n = 0; $$('.luoi>li').forEach(l => { l.hidden = v && !l.dataset.t.split(' ').includes(v); n += !l.hidden; }); $('.dem').textContent = `${n} sản phẩm`; });
 
+/* ---------- Thẻ tâm ý: chỉ xử lý trên máy khách, không gửi, không lưu ---------- */
+const ft = $('#ftamy');
+if (ft) {
+  const the = $('#the-tamy'), o = k => $(`[data-o=${k}]`, the), rong = o('ngay').innerHTML, macDinh = o('chu').textContent; let da = false;
+  const ve = () => {
+    const c = $('[data-chu][aria-pressed=true]', ft), d = ft.ngay.value.split('-');
+    o('chu').textContent = c ? c.dataset.chu : macDinh; o('chu').classList.toggle('mot', !!c); o('y').textContent = c ? c.dataset.y : '';
+    o('gui').textContent = ft.gui.value.trim(); o('giu').textContent = ft.giu.value.trim();
+    if (d.length === 3) o('ngay').textContent = `${d[2]} / ${d[1]} / ${d[0]}`; else o('ngay').innerHTML = rong;
+  };
+  $('.nam-chu', ft).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const bat = b.getAttribute('aria-pressed') !== 'true'; $$('[data-chu]', ft).forEach(x => x.setAttribute('aria-pressed', bat && x === b)); if (da) ve(); });
+  ft.addEventListener('input', () => da && ve());
+  ft.addEventListener('submit', e => { e.preventDefault(); da = true; ve(); the.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-in]'); if (!b) return; if (b.dataset.in === 'the-tamy') { da = true; ve(); } inThe($('#' + b.dataset.in)); });
+}
+// Đặt hai mặt cạnh nhau trên giấy A4 ngang, gập đôi thành thẻ A6
+function inThe(cap) {
+  donIn(); const b = cap.cloneNode(true); b.id = 'ban-in'; b.removeAttribute('aria-live'); b.className = '';
+  document.body.append(b, el('style', { id: 'kho-in', textContent: '@page{size:A4 landscape;margin:0}' })); document.documentElement.dataset.in = '1'; print();
+}
+function donIn() { $('#ban-in')?.remove(); $('#kho-in')?.remove(); delete document.documentElement.dataset.in; }
+addEventListener('afterprint', donIn);
+
 /* ---------- Tự xâu vòng ---------- */
 const xau = $('.xau');
 if (xau) {
@@ -116,6 +139,7 @@ function dap(t) {
   if (tay) { const w = +tay[1] + (tay[2] ? .5 : 0); return [`Cổ tay ${String(w).replace('.', ',')} cm, đeo thoải mái thì cần khoảng ${soHat(w, 8)} hạt 8 mm, ${soHat(w, 10)} hạt 10 mm hoặc ${soHat(w, 12)} hạt 12 mm.`, ['Tự xâu vòng', 'Hỏi theo năm sinh']]; }
   const da = Object.entries(DA).find(([, v]) => s.includes(bo(v)));
   if (/\b(chua benh|suc khoe|tri benh|linh nghiem|co that su|hieu nghiem)\b/.test(s)) return ['Chưa có bằng chứng khoa học nào cho thấy đá chữa bệnh hay đổi vận. Ý nghĩa của đá là nét văn hóa để tham khảo và gửi gắm lời chúc. Nếu có vấn đề sức khỏe, bạn nên đi khám.', ['Quà tặng', 'Hỏi theo năm sinh']];
+  if (/\b(don ngoc|nghi thuc|tam y|the cam on|khai quang|lam le|le vat)\b/.test(s)) return [['Khi món ngọc tới tay, bạn thong thả ngắm ngọc, thở chậm, gửi vào đó một điều muốn ghi nhớ rồi đeo lần đầu. Việc này tùy tâm, không cần chọn giờ hay chuẩn bị lễ vật. ', lk('don-ngoc/', 'Đón ngọc về bên mình, có thẻ tâm ý để in')], ['Bảo quản đá', 'Gặp người tư vấn']];
   if (/\b(that|gia mao|hang gia|kiem dinh|tu nhien|nhuom|xuat xu|trung quoc|nguon goc|o dau ra)\b/.test(s)) return [['Mỗi sản phẩm có bảng lý lịch viên đá: tên khoáng vật, tình trạng xử lý, xuất xứ, giấy kiểm định nếu có. Điểm nào chưa xác nhận thì ghi rõ là chưa xác nhận. ', lk('cam-nang/phan-biet-da-tu-nhien/', 'Cách phân biệt đá tự nhiên và thủy tinh')], ['Chính sách đổi trả', 'Gặp người tư vấn']];
   if (da) { const [id, v] = da, d = C.da[id]; return [[`${v}: ${d.goc}. ${d.y} ${d.hoi}`, ...dsp(C.sp.filter(p => p.da.includes(id)).slice(0, 2))], ['Bảo quản đá', 'Tự xâu vòng']]; }
   const tr = s.match(/(\d+(?:[.,]\d+)?)\s*(tr|trieu|cu\b)/), ng = s.match(/(\d{3})\s*(k|nghin|ngan)\b/);

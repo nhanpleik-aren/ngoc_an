@@ -1,4 +1,4 @@
-export const HIEU = '#1b5947'; // xanh ngọc của logo, sắc trầm hơn một chút để làm nền
+export const HIEU = '#276b60'; // xanh ngọc thương hiệu
 export const MENH = {
   kim: { ten: 'Kim', mau: '#535c66', hop: 'trắng, bạc, vàng, nâu đất', tranh: 'đỏ, hồng, tím', da: ['thachanhtrang', 'manaotrang', 'tocvang', 'matho'], ky: ['manaodo', 'thachanhhong', 'thachanhtim'], sinh: 'Thổ sinh Kim', khac: 'Hỏa khắc Kim' },
   moc: { ten: 'Mộc', mau: '#35511f', hop: 'xanh lá, đen, xanh dương', tranh: 'trắng, bạc', da: ['ngocbich', 'dongling', 'aquamarine', 'obsidian'], ky: ['thachanhtrang', 'manaotrang'], sinh: 'Thủy sinh Mộc', khac: 'Kim khắc Mộc' },

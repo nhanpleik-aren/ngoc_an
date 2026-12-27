@@ -9,6 +9,7 @@ const p = await b.newPage({ viewport: { width: 1200, height: 1200 } }); p.on('pa
 await p.goto('http://localhost:8123/tools/shot.html'); fs.mkdirSync('/tmp/png', { recursive: true });
 const jobs = SP.map(s => [s.id, s.r, MENH[s.nen].mau, 900, 900, {}]);
 for (const d of Object.keys(DA)) jobs.push(['da-' + d, { type: 'bead', stone: d }, '#5a5450', 160, 160, {}]);
+jobs.push(['ngoc-lon', { type: 'bead', stone: 'ngocbich' }, HIEU, 900, 900, {}], ['ngoc-kem', { type: 'bead', stone: 'ngocbich' }, '#5a5450', 900, 900, {}]);
 jobs.push(['hero', HERO, HIEU, 1300, 1100, { fit: .94 }], ['og', HERO, HIEU, 1200, 630, { fit: 1.15, shift: [.23, 0] }], ['doi', SP.find(s => s.id === 'cap-vong-doi').r, HIEU, 1500, 900, {}]);
 const only = process.argv[2];
 for (const [n, r, g, w, h, f] of jobs) { if (only && !n.match(only)) continue;
