@@ -1,6 +1,7 @@
 const rep = (a, n) => Array.from({ length: n }, (_, i) => a[i % a.length]);
 const vong = (s, n, d, x = {}) => ({ type: 'bracelet', d, beads: rep([s], n), ...x });
 const xen = (s, n, d, moi, x = {}) => ({ type: 'bracelet', d, beads: rep([...rep([s], moi), 'vang'], n), ...x });
+export const HERO = { type: 'bracelet', d: 10, beads: rep(['ngocbich', 'ngocbich', 'ngocbich', 'vang', 'manaotrang', 'vang'], 24) };
 export const DAINFO = {
   matho: { goc: 'Thạch anh dạng sợi, độ cứng khoảng 7', y: 'Người Á Đông gắn mắt hổ với sự vững vàng, quyết đoán.', hoi: 'Màu nâu vàng thường là màu gốc. Mắt hổ đỏ hoặc xanh nhiều khả năng đã nung hay nhuộm.', giu: 'Bền, đeo hằng ngày được. Tránh va đập mạnh.' },
   tocvang: { goc: 'Thạch anh có tinh thể rutile dạng kim, độ cứng 7', y: 'Những sợi vàng bên trong được xem là hình ảnh của tài lộc.', hoi: 'Hàng giả thường là thủy tinh có sợi đều tăm tắp. Sợi thật dày mỏng, dài ngắn không theo hàng lối.', giu: 'Lau khăn mềm. Tránh thay đổi nhiệt đột ngột.' },

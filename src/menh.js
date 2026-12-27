@@ -1,6 +1,7 @@
+export const HIEU = '#1b5947'; // xanh ngọc của logo, sắc trầm hơn một chút để làm nền
 export const MENH = {
   kim: { ten: 'Kim', mau: '#535c66', hop: 'trắng, bạc, vàng, nâu đất', tranh: 'đỏ, hồng, tím', da: ['thachanhtrang', 'manaotrang', 'tocvang', 'matho'], ky: ['manaodo', 'thachanhhong', 'thachanhtim'], sinh: 'Thổ sinh Kim', khac: 'Hỏa khắc Kim' },
-  moc: { ten: 'Mộc', mau: '#123f2c', hop: 'xanh lá, đen, xanh dương', tranh: 'trắng, bạc', da: ['ngocbich', 'dongling', 'aquamarine', 'obsidian'], ky: ['thachanhtrang', 'manaotrang'], sinh: 'Thủy sinh Mộc', khac: 'Kim khắc Mộc' },
+  moc: { ten: 'Mộc', mau: '#35511f', hop: 'xanh lá, đen, xanh dương', tranh: 'trắng, bạc', da: ['ngocbich', 'dongling', 'aquamarine', 'obsidian'], ky: ['thachanhtrang', 'manaotrang'], sinh: 'Thủy sinh Mộc', khac: 'Kim khắc Mộc' },
   thuy: { ten: 'Thủy', mau: '#13264f', hop: 'đen, xanh dương, trắng, bạc', tranh: 'vàng, nâu đất', da: ['lapis', 'aquamarine', 'obsidian', 'thachanhtrang'], ky: ['matho', 'tocvang'], sinh: 'Kim sinh Thủy', khac: 'Thổ khắc Thủy' },
   hoa: { ten: 'Hỏa', mau: '#5a0d13', hop: 'đỏ, hồng, tím, xanh lá', tranh: 'đen, xanh dương', da: ['manaodo', 'thachanhtim', 'thachanhhong', 'ngocbich'], ky: ['obsidian', 'lapis', 'aquamarine'], sinh: 'Mộc sinh Hỏa', khac: 'Thủy khắc Hỏa' },
   tho: { ten: 'Thổ', mau: '#674417', hop: 'vàng, nâu đất, đỏ, hồng, tím', tranh: 'xanh lá', da: ['matho', 'tocvang', 'manaodo', 'thachanhtim'], ky: ['ngocbich', 'dongling'], sinh: 'Hỏa sinh Thổ', khac: 'Mộc khắc Thổ' }

@@ -1,7 +1,8 @@
 {
   "_huongdan": "Sửa file này rồi chạy: npm run build. Khi có thông tin thật: điền các ô, đổi demo thành false. Khi mua tên miền: đổi url và điền domain.",
   "demo": true,
-  "name": "Ngũ Sắc Thạch",
+  "name": "Ngọc An",
+  "slogan": "Ngọc đẹp - tâm an",
   "url": "https://nhanpleik-aren.github.io/ngoc_an/",
   "domain": "",
   "zalo": "",
@@ -14,7 +15,25 @@
   "owner": "",
   "taxId": "",
   "ga4": "",
-  "beadPrice": { "matho": 18000, "tocvang": 60000, "thachanhtrang": 20000, "manaotrang": 15000, "thachanhhong": 22000, "thachanhtim": 38000, "manaodo": 18000, "ngocbich": 55000, "dongling": 15000, "lapis": 35000, "aquamarine": 65000, "obsidian": 16000, "vang": 25000 },
-  "charmPrice": { "": 0, "holo": 180000, "dongtien": 150000 },
+  "beadPrice": {
+    "matho": 18000,
+    "tocvang": 60000,
+    "thachanhtrang": 20000,
+    "manaotrang": 15000,
+    "thachanhhong": 22000,
+    "thachanhtim": 38000,
+    "manaodo": 18000,
+    "ngocbich": 55000,
+    "dongling": 15000,
+    "lapis": 35000,
+    "aquamarine": 65000,
+    "obsidian": 16000,
+    "vang": 25000
+  },
+  "charmPrice": {
+    "": 0,
+    "holo": 180000,
+    "dongtien": 150000
+  },
   "labour": 80000
 }

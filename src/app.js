@@ -1,4 +1,4 @@
-import { MENH, DA, tra, soHat } from './menh.js';
+import { HIEU, MENH, DA, tra, soHat } from './menh.js';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const C = JSON.parse($('#cfg').textContent), root = C.root, link = p => root + p + (C.ix && (p === '' || p.endsWith('/')) ? 'index.html' : '');
 const tien = n => n.toLocaleString('vi-VN') + ' đ';
@@ -64,7 +64,7 @@ if (xau) {
   const lap = m => { S.mau = m; S.beads = []; vua(); };
   // Hạt vàng nhỏ bằng nửa hạt đá, nên cộng dồn chiều dài thay vì đếm hạt
   function vua() { const can = n(); const a = S.beads.slice(); const dai = b => b.reduce((s, x) => s + (x === 'vang' ? .5 : 1), 0); while (dai(a) > can + .25) a.pop(); let i = a.length; while (dai(a) < can - .25 && a.length < 60) a.push(S.mau[i++ % S.mau.length]); S.beads = a; if (S.chon >= a.length) S.chon = -1; }
-  const b0 = q.get('b'); if (b0 && /^[a-lv]{8,60}$/.test(b0)) { S.beads = [...b0].map(c => c === 'v' ? 'vang' : ids[CH.indexOf(c)]); S.mau = S.beads.slice(); vua(); } else lap(vongMenh(S.menh || 'hoa').beads.slice(0, 12));
+  const b0 = q.get('b'); if (b0 && /^[a-lv]{8,60}$/.test(b0)) { S.beads = [...b0].map(c => c === 'v' ? 'vang' : ids[CH.indexOf(c)]); S.mau = S.beads.slice(); vua(); } else lap(S.menh ? vongMenh(S.menh).beads.slice(0, 12) : ['ngocbich', 'ngocbich', 'ngocbich', 'vang', 'manaotrang', 'vang']);
   if (q.get('da') in DA) lap([q.get('da')]);
   const ma = () => S.beads.map(b => b === 'vang' ? 'v' : CH[ids.indexOf(b)]).join('');
   const duong = () => { const u = new URL(location.href); u.hash = ''; u.search = `?d=${S.d}&w=${S.tay}&c=${S.charm}&b=${ma()}`; return u.href; };
@@ -85,7 +85,7 @@ if (xau) {
   }
   const nen = () => { if (!S.menh) return; san.style.background = MENH[S.menh].mau; $('.dau').style.setProperty('--dau', MENH[S.menh].mau); j?.setGround(MENH[S.menh].mau); };
   nhom.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; luu(); const d = b.dataset.d; if (S.chon >= 0) { S.beads[S.chon] = d; S.mau = S.beads.slice(); vua(); } else if (d === 'vang') { const da = S.beads.filter(x => x !== 'vang'); const m = []; da.forEach((x, i) => { m.push(x); if (i % 4 === 3) m.push('vang'); }); lap(m); } else lap([d]); ve(); });
-  $('#kieu').addEventListener('click', e => { const k = e.target.dataset.k; if (!k) return; luu(); S.chon = -1; const da = MENH[S.menh || 'hoa'].da, [a, b, c] = da; if (k === 'menh') lap([a, a, a, 'vang', b, b, b, 'vang', c, c, c, 'vang']); if (k === 'xen') lap([a, b]); if (k === 'ngu') lap(['manaodo', 'ngocbich', 'lapis', 'thachanhtrang', 'matho'].flatMap(x => S.d === 8 ? [x, x, x, x, 'vang'] : [x, x, x, 'vang'])); if (k === 'ngau') { const p = S.menh ? da : ids, r = () => p[Math.random() * p.length | 0], x = r(), y = r(), z = r(); lap([[x, x, y, 'vang'], [x, x, x, x, y], [x, y, z, y], [x, x, 'vang', y, y, 'vang', z, z, 'vang']][Math.random() * 4 | 0]); } ve(); });
+  $('#kieu').addEventListener('click', e => { const k = e.target.dataset.k; if (!k) return; luu(); S.chon = -1; const da = MENH[S.menh || 'moc'].da, [a, b, c] = da; if (k === 'menh') lap([a, a, a, 'vang', b, b, b, 'vang', c, c, c, 'vang']); if (k === 'xen') lap([a, b]); if (k === 'ngu') lap(['manaodo', 'ngocbich', 'lapis', 'thachanhtrang', 'matho'].flatMap(x => S.d === 8 ? [x, x, x, x, 'vang'] : [x, x, x, 'vang'])); if (k === 'ngau') { const p = S.menh ? da : ids, r = () => p[Math.random() * p.length | 0], x = r(), y = r(), z = r(); lap([[x, x, y, 'vang'], [x, x, x, x, y], [x, y, z, y], [x, x, 'vang', y, y, 'vang', z, z, 'vang']][Math.random() * 4 | 0]); } ve(); });
   $('#tay').addEventListener('input', e => { S.tay = +e.target.value; vua(); ve(); });
   xau.addEventListener('click', e => { const s = e.target.closest('[data-size]'), c = e.target.closest('[data-charm]'); if (s) { S.d = +s.dataset.size; vua(); ve(); } if (c) { luu(); S.charm = c.dataset.charm; ve(); } });
   $('#bochon').addEventListener('click', () => { S.chon = -1; ve(false); });
@@ -95,7 +95,7 @@ if (xau) {
   $('#anh').addEventListener('click', () => { if (!j) return; const i = new Image(); i.onload = () => { const c = el('canvas', { width: i.width, height: i.height }), g = c.getContext('2d'); g.fillStyle = getComputedStyle(san).backgroundColor; g.fillRect(0, 0, c.width, c.height); g.drawImage(i, 0, 0); el('a', { href: c.toDataURL('image/jpeg', .92), download: 'vong-cua-toi.jpg' }).click(); }; i.src = j.snapshot(); });
   gan($('.tra-form', xau), r => { luu(); S.menh = r.id; S.chon = -1; $('#menhtxt').textContent = `${r.canchi}, ${r.am}. Hợp ${MENH[r.id].hop}.`; nen(); lap(vongMenh(r.id).beads.slice(0, 12)); ve(); });
   ve(false); if (S.menh) $('#menhtxt').textContent = `Mệnh ${MENH[S.menh].ten}. Hợp ${MENH[S.menh].hop}.`;
-  (async () => { if (!coGL()) { $('.goi', san).textContent = 'Trình duyệt này chưa hỗ trợ hình 3D. Bạn vẫn chọn và gửi mẫu được.'; return; } const { createJewel } = await napJewel(); j = createJewel($('canvas', san), { recipe: rc(), ground: MENH[S.menh || 'hoa'].mau, onPick: i => { S.chon = S.chon === i ? -1 : i; ve(false); } }); nen(); ve(false); san.classList.add('xong'); window.__j = j; })();
+  (async () => { if (!coGL()) { $('.goi', san).textContent = 'Trình duyệt này chưa hỗ trợ hình 3D. Bạn vẫn chọn và gửi mẫu được.'; return; } const { createJewel } = await napJewel(); j = createJewel($('canvas', san), { recipe: rc(), ground: S.menh ? MENH[S.menh].mau : HIEU, onPick: i => { S.chon = S.chon === i ? -1 : i; ve(false); } }); nen(); ve(false); san.classList.add('xong'); window.__j = j; })();
 }
 
 /* ---------- Trợ lý trả lời theo kịch bản, chạy ngay trên máy khách ---------- */
