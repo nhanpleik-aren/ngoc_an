@@ -1,3 +1,4 @@
 node_modules/
-preview/
-tools/shot.js
+nguon/dist/
+nguon/preview/
+nguon/tools/shot.js

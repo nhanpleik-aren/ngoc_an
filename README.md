@@ -1,12 +1,13 @@
 # Website trang sức và quà tặng phong thủy
 
-Web tĩnh, chạy trên GitHub Pages hoặc bất kỳ hosting nào. Bản dựng nằm trong `docs/`.
+Web tĩnh, chạy trên GitHub Pages hoặc bất kỳ hosting nào. Các trang web nằm ở gốc kho (máy tự dựng, đừng sửa tay). Mã nguồn nằm trong `nguon/`.
 
 ## Bật GitHub Pages
 1. Settings > General > Danger Zone > Change visibility > Public (gói GitHub miễn phí chỉ cho Pages với kho công khai).
-2. Settings > Pages > Source: Deploy from a branch > `main`, thư mục `/docs` > Save.
+2. Settings > Pages > Source: Deploy from a branch > `main`, thư mục `/ (root)` > Save.
 
 ## Sửa nội dung
+Làm trong thư mục `nguon/`.
 - `site.config.json`: tên shop, Zalo, điện thoại, địa chỉ, mã số thuế, tên miền, mã GA4, giá từng loại hạt.
 - `data.mjs`: sản phẩm, bài viết, câu hỏi thường gặp. Mỗi sản phẩm nhận thêm `xuly`, `xuatxu`, `kiemdinh` cho bảng lý lịch.
 - Chạy `npm install` rồi `npm run build`. `npm run anh` dựng lại ảnh 3D (cần Playwright và Pillow).
