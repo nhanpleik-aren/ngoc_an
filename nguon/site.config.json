@@ -6,13 +6,22 @@
   "url": "https://nhanpleik-aren.github.io/ngoc_an/",
   "domain": "",
   "zalo": "",
-  "phone": "",
-  "email": "",
+  "phones": [
+    {
+      "so": "0986.388.666",
+      "ten": "Mr. Luân"
+    },
+    {
+      "so": "0778.247.777",
+      "ten": "Mr. Nhân"
+    }
+  ],
+  "email": "ngocan.info@ngocminhan.vn",
   "facebook": "",
   "messenger": "",
-  "address": "",
-  "hours": "",
-  "owner": "",
+  "address": "332 Phan Văn Trị, Phường Bình Lợi Trung, Thành phố Hồ Chí Minh",
+  "hours": "07h00 đến 20h00 hàng ngày",
+  "owner": "Công ty TNHH Ngọc Minh An",
   "taxId": "",
   "ga4": "",
   "beadPrice": {
