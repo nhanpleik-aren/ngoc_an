@@ -30,7 +30,21 @@ J.push(
   mon('11-vong-thach-anh-toc-vang', 'Thạch anh tóc vàng', 'Mỗi viên có một kiểu sợi vàng riêng.'),
   mon('12-mat-day-binh-an-khau', 'Bình an khấu', 'Miếng ngọc tròn, lời chúc trọn vẹn và yên ổn.')
 );
-fs.mkdirSync(OUT, { recursive: true });
+// Album "Sản phẩm Ngọc An": ảnh vuông, mười món mẫu. Có hàng thật thì thay ảnh và bỏ chữ "Món mẫu"
+const o = (n, ten, y, w = 900) => [`album/${n}`, 1080, 1080, `<img src="${I(n.slice(3))}" width="${w}" style="position:absolute;left:${540 - w / 2}px;top:-10px"><div class="b" style="inset:0 72px 60px"><div style="margin-top:auto"><h1 style="font-size:72px">${ten}</h1><p style="margin:12px 0 40px">${y}</p></div><footer style="margin-top:0">${chu(210, HIEU)}<span>Món mẫu · Hình dựng 3D</span></footer></div>`, 1];
+J.push(
+  o('01-vong-ngoc-bich', 'Vòng ngọc bích', 'Nephrite xanh lá sâu, hạt 10 mm'),
+  o('02-vong-mat-ho-dong-tien', 'Vòng mắt hổ đồng tiền', 'Mắt hổ nâu vàng, hạt 10 mm'),
+  o('03-vong-thach-anh-tim', 'Vòng thạch anh tím', 'Sắc tím đậm nhạt, hạt 10 mm'),
+  o('04-vong-thach-anh-hong-ho-lo', 'Vòng thạch anh hồng', 'Kèm hồ lô cùng loại đá, hạt 8 mm'),
+  o('05-vong-lapis-lazuli', 'Vòng lapis lazuli', 'Xanh thẫm điểm khoáng vàng, hạt 10 mm'),
+  o('06-vong-thach-anh-toc-vang', 'Vòng thạch anh tóc vàng', 'Sợi vàng trong nền đá trong, hạt 10 mm'),
+  o('07-vong-ma-nao-trang', 'Vòng mã não trắng', 'Trắng ngà, vân mờ như mây, hạt 10 mm'),
+  o('08-vong-ngu-sac', 'Vòng ngũ sắc', 'Năm màu đá theo năm hành, hạt 10 mm'),
+  o('09-mat-day-binh-an-khau', 'Mặt dây bình an khấu', 'Ngọc bích nephrite, dáng tròn có lỗ giữa', 830),
+  o('10-mat-day-ho-lo-ma-nao', 'Mặt dây hồ lô', 'Mã não đỏ, cao khoảng 3 cm', 830)
+);
+fs.mkdirSync(OUT + '/album', { recursive: true });
 const srv = spawn('python3', ['-m', 'http.server', '8131'], { stdio: 'ignore' }); await new Promise(r => setTimeout(r, 700));
 const b = await chromium.launch(); await Promise.all(J.map(async ([n, w, h, html, kem]) => { const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto('http://localhost:8131/package.json'); await p.setContent(`<style>${nen}</style><body class="${kem ? 'kem' : ''}" style="--w:${w}px;--h:${h}px">${html}`); await p.waitForLoadState('networkidle'); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: `${OUT}/${n}.png` }); await p.close(); }));
 await b.close(); srv.kill();
