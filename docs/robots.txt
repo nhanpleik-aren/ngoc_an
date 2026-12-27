@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nhanpleik-aren.github.io/ngoc_an/sitemap.xml

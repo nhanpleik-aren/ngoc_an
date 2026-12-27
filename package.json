@@ -1,0 +1,17 @@
+{
+  "name": "ngoc_an",
+  "version": "1.0.0",
+  "description": "Website bán vòng đá và quà tặng phong thủy",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "anh": "node tools/render.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-serif-display": "^6.0.1",
+    "@fontsource/be-vietnam-pro": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "private": true
+}
