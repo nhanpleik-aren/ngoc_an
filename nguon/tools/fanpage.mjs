@@ -20,6 +20,16 @@ const J = [
   bai('05-tam-y-gui-ngoc', `<div class="b"><h1>Tâm ý<br>gửi ngọc</h1><img src="${I('ngoc-kem')}" width="300" style="position:absolute;right:0;top:-6px"><div style="margin-top:66px">${TAMY.map(([a, b]) => `<div style="display:grid;grid-template-columns:310px 1fr;align-items:baseline;padding:29px 0;border-top:2px solid #c5a56a88"><b style="font:450 68px/1.25 ND;color:${HIEU}">${a}</b><span>${b}</span></div>`).join('')}</div>${ky(HIEU)}</div>`, 1),
   bai('06-tu-xau-vong', `<div class="b"><h1>Tự xâu chiếc vòng của mình</h1><p style="margin-top:30px;max-width:800px">Chọn đá, cỡ hạt, cỡ tay và xem chiếc vòng hiện ra bằng hình 3D.</p><img src="${I('hero')}" style="width:1060px;margin:0 0 0 -74px;position:absolute;top:330px">${ky()}</div>`)
 ];
+// Bài giới thiệu sản phẩm: hình trên web, tên và đặc điểm nhận biết, không ghi giá
+const mon = (n, ten, y, x = '') => bai(n, `<img src="${I(n.slice(3))}" width="1000" style="position:absolute;left:40px;top:0;${x}"><div class="b"><div style="margin-top:auto"><h1 style="font-size:88px">${ten}</h1><p style="margin:22px 0 60px;font-size:36px;max-width:880px">${y}</p></div><footer style="margin-top:0">${chu(230, HIEU)}<span>Hình dựng 3D</span></footer></div>`, 1);
+J.push(
+  mon('07-vong-ngoc-bich', 'Ngọc bích', 'Xanh lá sâu, điểm những chấm sẫm của nephrite.'),
+  mon('08-vong-mat-ho-dong-tien', 'Mắt hổ', 'Nâu vàng, có dải sáng chạy theo cổ tay.'),
+  mon('09-vong-thach-anh-hong-ho-lo', 'Thạch anh hồng', 'Màu hồng tự nhiên thường nhạt và hơi đục.'),
+  mon('10-vong-lapis-lazuli', 'Lapis lazuli', 'Xanh thẫm, điểm khoáng vàng như trời sao.'),
+  mon('11-vong-thach-anh-toc-vang', 'Thạch anh tóc vàng', 'Mỗi viên có một kiểu sợi vàng riêng.'),
+  mon('12-mat-day-binh-an-khau', 'Bình an khấu', 'Miếng ngọc tròn, lời chúc trọn vẹn và yên ổn.')
+);
 fs.mkdirSync(OUT, { recursive: true });
 const srv = spawn('python3', ['-m', 'http.server', '8131'], { stdio: 'ignore' }); await new Promise(r => setTimeout(r, 700));
 const b = await chromium.launch(); await Promise.all(J.map(async ([n, w, h, html, kem]) => { const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto('http://localhost:8131/package.json'); await p.setContent(`<style>${nen}</style><body class="${kem ? 'kem' : ''}" style="--w:${w}px;--h:${h}px">${html}`); await p.waitForLoadState('networkidle'); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: `${OUT}/${n}.png` }); await p.close(); }));
